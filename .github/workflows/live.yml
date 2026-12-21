@@ -24,7 +24,7 @@ jobs:
       SPEEDCHECK_NO_UPDATE_CHECK: "1"
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
       - id: run
         run: uv run speedcheck run ${{ matrix.provider }} --json -q

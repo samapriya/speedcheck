@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/samapriya/speedcheck/assets/6677629/f5eab7b1-ee73-4074-b1fa-662b8bc42752" width="128" height="128" alt="Your image description">
+  <img src="https://github.com/samapriya/speedcheck/assets/6677629/f5eab7b1-ee73-4074-b1fa-662b8bc42752" width="128" height="128" alt="SpeedCheck logo">
 </p>
 
 <p align="center">
@@ -25,94 +25,71 @@
 </p>
 
 <p align="center">
-  Run a quick speed check across multiple speed test providers
-  Simple CLI to combine these and provide a JSON response for all
+  One command for every major internet speed test, with the method behind every number.
 </p>
 
-**SpeedCheck** is a simple command-line interface (CLI) tool designed to help users measure their internet speed using various popular speed test providers. Read about the [motivation and additional details about this project here](https://datacommons.substack.com/p/data-commons-and-connectivity-exploring). Whether you want to check the performance of your connection through Cloudflare, Fast.com, Ookla, or M-Lab, SpeedCheck provides a unified and straightforward way to run these tests from the command line. This tool consolidates multiple speed test services into one easy-to-use package, allowing users to quickly and efficiently assess their internet connection's download and upload speeds, latency, and overall performance.
+Different speed tests give different answers on the same line, sometimes by a factor of two. **SpeedCheck** runs Cloudflare, M-Lab, LibreSpeed, Ookla, LibreQoS, datacenter test files, Fast.com, SpeedSmart and an IETF responsiveness (RPM) test side by side, records how each number was measured, and adds the measurements that explain a laggy video call: latency while the line is busy, responsiveness, and latency to your own router. Read about the [motivation for this project](https://datacommons.substack.com/p/data-commons-and-connectivity-exploring).
 
-
-## Features
-
-- Run speed tests from multiple providers:
-  - Cloudflare
-  - Fast.com
-  - Ookla
-  - M-Lab
-  - Speed Smart
-  - Open Speed Test
-- Check and compare the installed version of SpeedCheck with the latest version available on PyPI.
-- Get information about the speed tests supported by SpeedCheck.
-- SpeedCheck also notifies you if a newer version of the package is available on PyPI.
-
-## Installation
-
-To install SpeedCheck, use pip:
+## Install
 
 ```
 pip install speedcheck
 ```
 
-## Setup
-We recommend using a virtual environment to manage dependencies. Once your virtual environment is set up, make sure to run the following command to ensure that the necessary browsers are downloaded
+Python 3.11 or later, on Windows, macOS or Linux. Optional parts:
+
+- Fast.com and SpeedSmart drive a real browser: `pip install "speedcheck[browser]"`, then `speedcheck setup`.
+- LibreQoS needs its own client, on Linux or inside WSL on Windows.
+- Ookla needs Ookla's official CLI. Install it, then run `speedtest` once to accept Ookla's licence yourself.
+
+## Use
 
 ```
-speedcheck setup
+speedcheck run                          # Cloudflare, the default
+speedcheck run cloudflare mlab librespeed
+speedcheck run --all                    # every available provider, with median and spread
+speedcheck run --json                   # one JSON document; also --csv, -o FILE
+speedcheck run --min-download 100       # exit code 3 if the line falls short
+speedcheck list --methods               # providers, status, and how each one measures
+speedcheck run datacenter --server europe   # download speed to a region
+speedcheck explain                      # what is limiting the line, from the last run
+speedcheck history --since 7d           # saved results with trend lines
+speedcheck monitor --every 30m --webhook https://ntfy.sh/my-topic
+speedcheck doctor                       # check your setup and connection
 ```
 
-The rest of the dependencies are handled through setup.py. This project is in its early stages, so your feedback and contributions are highly appreciated.
+```python
+import speedcheck
 
-## Usage
-
-**Getting Information**: To get information about the supported speed tests, use the info command:
-
-```
-speedcheck info
+result = speedcheck.run("mlab")
+print(result.download_mbps, result.latency_idle_ms)
 ```
 
-**Running Speed Tests**: To run a speed test, use the run command followed by the --type argument to specify the speed test provider.
+## Upgrading from 0.0.x
 
-```
-speedcheck run --type [provider]
-```
+- Python 3.11 or later is required.
+- Fast.com and SpeedSmart now need the `browser` extra.
+- Ookla now uses Ookla's official CLI instead of `speedtest-cli`.
+- The JSON output has a new format: numbers with units in the field names. See the result format below.
 
-Replace **provider** with one of the following options:
+`speedcheck run --type X` and `speedcheck info` from 0.0.x still work, with a deprecation notice.
 
-* cloudflare
-* fast
-* ookla
-* mlab
-* speedsmart
-* openspeedtest
+## Documentation
 
-Example:
+- [Usage](https://github.com/samapriya/speedcheck/blob/main/docs/usage.md): every command, exit codes, thresholds, history and monitor
+- [Why the numbers differ](https://github.com/samapriya/speedcheck/blob/main/docs/methodology.md): how each provider measures
+- [Result format](https://github.com/samapriya/speedcheck/blob/main/docs/results.md): the JSON fields and error codes
+- [Python API](https://github.com/samapriya/speedcheck/blob/main/docs/library.md) and [scheduling recipes](https://github.com/samapriya/speedcheck/blob/main/docs/recipes.md)
+- [Write a provider](https://github.com/samapriya/speedcheck/blob/main/docs/providers.md)
 
-```
-speedcheck run --type cloudflare
-```
+## Privacy
+
+Your IP address goes only to the service being tested. There is no telemetry. Results history stays on your machine. speedcheck asks PyPI for a newer version at most once a day; set `SPEEDCHECK_NO_UPDATE_CHECK=1` to turn that off. `doctor` and `monitor` also contact Cloudflare to check that your connection is up.
 
 ## Contributing
-Contributions are welcome! Please open an issue or submit a pull request on GitHub. We encourage pull requests to add additional testers to the SpeedCheck tool.
 
-## Contact
-For any questions or suggestions, feel free to open an issue on the GitHub repository.
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/samapriya/speedcheck/blob/main/CONTRIBUTING.md) for the development setup.
 
 ## Changelog
 
-#### v0.0.5
-- added ```speedcheck setup``` tool to handle playwright & playwright dependencies
-
-#### v0.0.4
-- updated cloudflare runner to handle IP address with no region metadata
-- added IP to region lookup service
-
-#### v0.0.3
-- avoid printing extraneous information for cloudflare tests
-- added additional dependency information & blog link
-- updated readme with logo and badges
-- enabled version check
-
-#### v0.0.2
-- added speedsmart and openspeedtest
-- increased project maturity to beta
-- added readme docs
+See [CHANGELOG.md](https://github.com/samapriya/speedcheck/blob/main/CHANGELOG.md).

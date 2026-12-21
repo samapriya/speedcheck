@@ -1,0 +1,352 @@
+{
+ "baselineRtt": "25.0",
+ "behaviorVersion": 4,
+ "bidirectionalBloat": "140.0",
+ "bidirectionalGrade": "C",
+ "bidirectionalThroughputMbps": "420.0",
+ "downloadBloat": "150.0",
+ "downloadGrade": "C",
+ "downloadThroughputMbps": "400.0",
+ "durationMs": 60000,
+ "qoo": {
+  "breakdown": {
+   "audio": {
+    "components": {
+     "latency": 24.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "download": {
+      "latency": 24.0,
+      "loss": 100.0,
+      "throughput": null
+     },
+     "upload": {
+      "latency": 96.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 24.0,
+    "phase": "download",
+    "phases": [
+     "download",
+     "upload"
+    ],
+    "upMbps": 45.0
+   },
+   "backup": {
+    "components": {
+     "latency": 100.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "upload": {
+      "latency": 100.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 100.0,
+    "phase": "upload",
+    "phases": [
+     "upload"
+    ],
+    "upMbps": 45.0
+   },
+   "calls": {
+    "components": {
+     "latency": 0.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "download": {
+      "latency": 0.0,
+      "loss": 100.0,
+      "throughput": null
+     },
+     "upload": {
+      "latency": 80.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 0.0,
+    "phase": "download",
+    "phases": [
+     "download",
+     "upload"
+    ],
+    "upMbps": 45.0
+   },
+   "gaming": {
+    "components": {
+     "latency": 0.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "download": {
+      "latency": 0.0,
+      "loss": 100.0,
+      "throughput": null
+     },
+     "upload": {
+      "latency": 51.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 0.0,
+    "phase": "download",
+    "phases": [
+     "download",
+     "upload"
+    ],
+    "upMbps": 45.0
+   },
+   "streaming": {
+    "components": {
+     "latency": 89.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "download": {
+      "latency": 89.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 89.0,
+    "phase": "download",
+    "phases": [
+     "download"
+    ],
+    "upMbps": 45.0
+   },
+   "web": {
+    "components": {
+     "latency": 72.0,
+     "loss": 100.0,
+     "throughput": 100.0
+    },
+    "componentsByPhase": {
+     "download": {
+      "latency": 72.0,
+      "loss": 100.0,
+      "throughput": null
+     },
+     "upload": {
+      "latency": 93.0,
+      "loss": 100.0,
+      "throughput": null
+     }
+    },
+    "downMbps": 481.0,
+    "finalScore": 72.0,
+    "phase": "download",
+    "phases": [
+     "download",
+     "upload"
+    ],
+    "upMbps": 45.0
+   }
+  },
+  "inputs": {
+   "latencyByPhase": {
+    "baseline": {
+     "p95": 36.0
+    },
+    "bidirectional": {
+     "p95": 211.0
+    },
+    "download": {
+     "p95": 212.0
+    },
+    "upload": {
+     "p95": 96.0
+    }
+   },
+   "lossPctByPhase": {
+    "baseline": 0.0,
+    "bidirectional": 0.0,
+    "download": 0.0,
+    "upload": 0.0
+   },
+   "profiles": {
+    "audio": {
+     "highDownMbps": 0.0,
+     "highUpMbps": 0.0,
+     "label": "Audio calls",
+     "minDownMbps": 0.0,
+     "minUpMbps": 0.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 90.0
+      },
+      "lossPct": 1.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 250.0
+      },
+      "lossPct": 4.0
+     },
+     "phases": [
+      "download",
+      "upload"
+     ],
+     "rationale": "Audio calls have low bandwidth needs but remain latency/loss sensitive, so the worst of those drives the score."
+    },
+    "backup": {
+     "highDownMbps": 1.0,
+     "highUpMbps": 20.0,
+     "label": "Online backup",
+     "minDownMbps": 0.0,
+     "minUpMbps": 2.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 180.0
+      },
+      "lossPct": 2.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 2000.0
+      },
+      "lossPct": 10.0
+     },
+     "phases": [
+      "upload"
+     ],
+     "rationale": "Backup is throughput-bound and latency-tolerant; it fails only when latency effectively stalls the transfer."
+    },
+    "calls": {
+     "highDownMbps": 4.0,
+     "highUpMbps": 4.0,
+     "label": "Video conferencing",
+     "minDownMbps": 1.0,
+     "minUpMbps": 1.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 70.0
+      },
+      "lossPct": 1.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 200.0
+      },
+      "lossPct": 3.0
+     },
+     "phases": [
+      "download",
+      "upload"
+     ],
+     "rationale": "Calls are interactive: latency and loss are binding constraints, so the worst of them drives the score."
+    },
+    "gaming": {
+     "highDownMbps": 1.0,
+     "highUpMbps": 1.0,
+     "label": "Real-time gaming",
+     "minDownMbps": 0.0,
+     "minUpMbps": 0.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 55.0
+      },
+      "lossPct": 0.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 140.0
+      },
+      "lossPct": 2.0
+     },
+     "phases": [
+      "download",
+      "upload"
+     ],
+     "rationale": "Gaming is latency/loss first and rate-capped; bandwidth beyond its floor adds nothing."
+    },
+    "streaming": {
+     "highDownMbps": 25.0,
+     "highUpMbps": 1.0,
+     "label": "Video streaming",
+     "minDownMbps": 3.0,
+     "minUpMbps": 0.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 90.0
+      },
+      "lossPct": 1.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 1200.0
+      },
+      "lossPct": 4.0
+     },
+     "phases": [
+      "download"
+     ],
+     "rationale": "Streaming is throughput- and loss-bound; buffered playback tolerates latency, so the high latency CPUP keeps latency from dominating."
+    },
+    "web": {
+     "highDownMbps": 5.0,
+     "highUpMbps": 1.0,
+     "label": "Web browsing",
+     "minDownMbps": 0.0,
+     "minUpMbps": 0.0,
+     "nrp": {
+      "latencyMs": {
+       "p95": 60.0
+      },
+      "lossPct": 0.0
+     },
+     "nrpou": {
+      "latencyMs": {
+       "p95": 600.0
+      },
+      "lossPct": 5.0
+     },
+     "phases": [
+      "download",
+      "upload"
+     ],
+     "rationale": "Browsing is scored under download/upload load (a page load competes with bulk traffic); it tolerates latency up to the CPUP, where page loads become painful rather than merely sluggish."
+    }
+   },
+   "throughput": {
+    "downloadMbps": 481.0,
+    "uploadMbps": 45.0
+   }
+  },
+  "scores": {
+   "audio": 24.0,
+   "backup": 100.0,
+   "calls": 0.0,
+   "gaming": 0.0,
+   "streaming": 89.0,
+   "web": 72.0
+  }
+ },
+ "standardInsights": {
+  "lossCount": 0,
+  "lossPct": "0.0",
+  "totalProbes": 213
+ },
+ "totalGrade": "C",
+ "uploadBloat": "60.0",
+ "uploadGrade": "C",
+ "uploadThroughputMbps": "30.0"
+}
